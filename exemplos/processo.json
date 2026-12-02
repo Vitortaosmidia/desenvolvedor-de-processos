@@ -1,0 +1,328 @@
+{
+  "marca": {
+    "empresa": "Studio Aurora",
+    "cor_principal": "#3B2A63",
+    "cor_secundaria": "#E86A92",
+    "cor_apoio": "#F4F1FA",
+    "fonte_google": "Poppins",
+    "logo": "",
+    "tom": "proximo"
+  },
+  "codigo": "PRC-MKT-001",
+  "nome": "Criação de carrossel para Instagram",
+  "area": "Marketing",
+  "dono": "Social Media",
+  "aprovador": "Fundadora",
+  "versao": "1.0",
+  "vigencia": "2026-12-02",
+  "proxima_revisao": "2027-06-02",
+  "status": "Aprovado",
+  "objetivo": "Publicar carrosséis no padrão da marca que gerem salvamentos e conversas no direct, sem atrasar o calendário editorial.",
+  "escopo": {
+    "inicio": "Tema do carrossel aprovado na pauta do mês",
+    "fim": "Carrossel publicado e resultado de 7 dias registrado",
+    "nao_inclui": [
+      "Definição da pauta mensal (PRC-MKT-002)",
+      "Impulsionamento pago"
+    ]
+  },
+  "quando": {
+    "gatilho": "Tema aprovado na pauta do mês",
+    "frequencia": "3 vezes por semana",
+    "volume": "12 carrosséis por mês"
+  },
+  "papeis": [
+    {
+      "papel": "Social Media",
+      "pessoas": "Ana",
+      "responsabilidade": "Dona do processo: briefing, roteiro, conferência, agendamento e medição"
+    },
+    {
+      "papel": "Designer",
+      "pessoas": "Bruno",
+      "responsabilidade": "Cria e ajusta as artes"
+    },
+    {
+      "papel": "Fundadora",
+      "pessoas": "Carla",
+      "responsabilidade": "Aprova a arte final antes de publicar"
+    }
+  ],
+  "sipoc": {
+    "fornecedores": [
+      "Fundadora (pauta)",
+      "Social Media"
+    ],
+    "entradas": [
+      "Tema aprovado",
+      "Guia de marca",
+      "Modelos do Canva"
+    ],
+    "saidas": [
+      "Carrossel publicado",
+      "Registro de resultados"
+    ],
+    "clientes": [
+      "Seguidores",
+      "Fundadora"
+    ]
+  },
+  "macroetapas": [
+    "Briefing",
+    "Roteiro",
+    "Arte",
+    "Aprovação",
+    "Publicação",
+    "Medição"
+  ],
+  "passos": [
+    {
+      "id": "1",
+      "tipo": "inicio",
+      "acao": "Tema aprovado na pauta do mês",
+      "responsavel": "Social Media"
+    },
+    {
+      "id": "2",
+      "tipo": "tarefa",
+      "acao": "Escrever o briefing do carrossel",
+      "responsavel": "Social Media",
+      "ferramenta": "Google Docs (modelo de briefing)",
+      "prazo": "2 horas úteis",
+      "resultado": "Briefing com objetivo, público, CTA e referências",
+      "informa": [
+        "Designer"
+      ]
+    },
+    {
+      "id": "3",
+      "tipo": "tarefa",
+      "acao": "Escrever o roteiro dos slides e a legenda",
+      "responsavel": "Social Media",
+      "ferramenta": "Google Docs",
+      "prazo": "4 horas úteis",
+      "resultado": "Texto de cada slide (máx. 10) e legenda com CTA",
+      "como": "Capa com promessa clara em até 8 palavras. Um slide, uma ideia. Último slide com CTA para salvar ou chamar no direct."
+    },
+    {
+      "id": "4",
+      "tipo": "tarefa",
+      "acao": "Criar a arte no Canva",
+      "responsavel": "Designer",
+      "consulta": [
+        "Social Media"
+      ],
+      "ferramenta": "Canva (pasta Modelos Aurora)",
+      "prazo": "1 dia útil",
+      "resultado": "Arte 1080x1350 de todos os slides"
+    },
+    {
+      "id": "5",
+      "tipo": "tarefa",
+      "acao": "Conferir a arte com o checklist de marca",
+      "responsavel": "Social Media",
+      "ferramenta": "Checklist deste processo",
+      "prazo": "1 hora útil",
+      "resultado": "Arte conferida e enviada para aprovação no grupo"
+    },
+    {
+      "id": "6",
+      "tipo": "decisao",
+      "acao": "Arte aprovada pela Fundadora?",
+      "responsavel": "Fundadora",
+      "sim": "8",
+      "nao": "7"
+    },
+    {
+      "id": "7",
+      "tipo": "tarefa",
+      "acao": "Ajustar a arte conforme os comentários",
+      "responsavel": "Designer",
+      "ferramenta": "Canva",
+      "prazo": "4 horas úteis",
+      "resultado": "Nova versão da arte",
+      "proximo": "6",
+      "como": "Máximo de 2 rodadas. Na terceira, marcar call de 15 min com a Fundadora."
+    },
+    {
+      "id": "8",
+      "tipo": "tarefa",
+      "acao": "Agendar a publicação com legenda e capa",
+      "responsavel": "Social Media",
+      "aprova": "Social Media",
+      "informa": [
+        "Fundadora"
+      ],
+      "ferramenta": "Meta Business Suite",
+      "prazo": "1 hora útil",
+      "resultado": "Post agendado no horário do calendário"
+    },
+    {
+      "id": "9",
+      "tipo": "tarefa",
+      "acao": "Registrar os resultados após 7 dias",
+      "responsavel": "Social Media",
+      "ferramenta": "Planilha de resultados",
+      "prazo": "7 dias após publicar",
+      "resultado": "Alcance, salvamentos, compartilhamentos e directs registrados"
+    },
+    {
+      "id": "10",
+      "tipo": "fim",
+      "acao": "Carrossel publicado e medido",
+      "responsavel": "Social Media"
+    }
+  ],
+  "definicao_de_pronto": [
+    "Carrossel publicado no dia e horário do calendário",
+    "Arte aprovada pela Fundadora",
+    "Resultados de 7 dias registrados na planilha"
+  ],
+  "checklist": [
+    {
+      "etapa": "Roteiro",
+      "item": "Capa com promessa clara em até 8 palavras"
+    },
+    {
+      "etapa": "Roteiro",
+      "item": "Último slide com CTA"
+    },
+    {
+      "etapa": "Arte",
+      "item": "Tamanho 1080x1350 em todos os slides"
+    },
+    {
+      "etapa": "Arte",
+      "item": "Fontes e cores do guia de marca"
+    },
+    {
+      "etapa": "Arte",
+      "item": "Texto sem erro de português"
+    },
+    {
+      "etapa": "Publicação",
+      "item": "Legenda com CTA e no máximo 5 hashtags"
+    }
+  ],
+  "sla_base": "Horas úteis, seg a sex, 9h às 18h",
+  "sla": [
+    {
+      "trecho": "Processo inteiro",
+      "prazo": "3 dias úteis",
+      "de": "Tema aprovado",
+      "ate": "Post agendado",
+      "escalonamento": "Fundadora"
+    },
+    {
+      "trecho": "Aprovação da arte",
+      "prazo": "4 horas úteis",
+      "de": "Arte enviada no grupo",
+      "ate": "Resposta da Fundadora",
+      "escalonamento": "Social Media cobra no privado"
+    }
+  ],
+  "indicadores": [
+    {
+      "nome": "Posts no prazo",
+      "calculo": "carrosséis publicados no dia previsto / carrosséis previstos",
+      "meta": "≥ 90%",
+      "frequencia": "Mensal",
+      "responsavel": "Social Media"
+    },
+    {
+      "nome": "Rodadas de ajuste por arte",
+      "calculo": "total de rodadas / carrosséis do mês",
+      "meta": "≤ 1",
+      "frequencia": "Mensal",
+      "responsavel": "Social Media"
+    },
+    {
+      "nome": "Taxa de salvamento",
+      "calculo": "salvamentos / alcance",
+      "meta": "[A DEFINIR]",
+      "frequencia": "Mensal",
+      "responsavel": "Social Media"
+    }
+  ],
+  "excecoes": [
+    {
+      "situacao": "Conteúdo urgente (notícia ou oportunidade)",
+      "o_que_fazer": "Pular o briefing, roteiro direto e aprovação por áudio",
+      "quem_decide": "Fundadora"
+    },
+    {
+      "situacao": "Designer ausente",
+      "o_que_fazer": "Social Media monta a arte no modelo pronto do Canva",
+      "quem_decide": "Social Media"
+    },
+    {
+      "situacao": "Fundadora não responde em 4 horas úteis",
+      "o_que_fazer": "Cobrar no privado; se passar de 1 dia, publica o próximo da fila",
+      "quem_decide": "Social Media"
+    }
+  ],
+  "riscos": [
+    {
+      "risco": "Publicar com erro de informação",
+      "prevencao": "Checklist de marca no passo 5",
+      "contingencia": "Arquivar o post e publicar a versão corrigida em até 2h"
+    },
+    {
+      "risco": "Fila vazia de carrosséis",
+      "prevencao": "Manter 3 carrosséis aprovados à frente",
+      "contingencia": "Republicar um carrossel antigo de alto desempenho"
+    }
+  ],
+  "melhorias": [
+    "Automatizar o aviso ao Designer quando o briefing for salvo na pasta (economia estimada de 10 min por post)",
+    "Banco de capas que mais performaram para acelerar o roteiro"
+  ],
+  "links": [
+    {
+      "nome": "Guia de marca",
+      "url": "[A DEFINIR]"
+    },
+    {
+      "nome": "Modelos do Canva",
+      "url": "[A DEFINIR]"
+    }
+  ],
+  "glossario": [
+    {
+      "termo": "CTA",
+      "definicao": "Chamada para ação: o que a pessoa deve fazer depois de ler (salvar, comentar, chamar no direct)"
+    },
+    {
+      "termo": "Pauta do mês",
+      "definicao": "Lista de temas aprovados para o mês, definida no PRC-MKT-002"
+    }
+  ],
+  "historico": [
+    {
+      "versao": "1.0",
+      "data": "2026-12-02",
+      "autor": "Desenvolvedor de Processos",
+      "mudanca": "Criação do processo"
+    }
+  ],
+  "pendencias": [
+    {
+      "item": "Meta da taxa de salvamento",
+      "quem": "Fundadora",
+      "prazo": "Fim do 1º mês, com base no histórico"
+    },
+    {
+      "item": "Link do guia de marca",
+      "quem": "Social Media",
+      "prazo": "Esta semana"
+    },
+    {
+      "item": "Link dos modelos do Canva",
+      "quem": "Social Media",
+      "prazo": "Esta semana"
+    }
+  ],
+  "sugestoes": [
+    "Prazo de aprovação da arte em 4 horas úteis (sugerido com base no volume de 12 carrosséis/mês)"
+  ]
+}

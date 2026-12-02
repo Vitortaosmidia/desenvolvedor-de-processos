@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 560" width="1600" height="560" role="img" aria-labelledby="t d">
+  <title id="t">Desenvolvedor de Processos</title>
+  <desc id="d">Uma entrevista vira um processo documentado: fluxograma em raias, documento, planilha e PDF com a marca da empresa.</desc>
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10z" fill="#93C5FD"/>
+    </marker>
+    <style>
+      text { font-family: Inter, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .raia { fill: #1F2937; stroke: #374151; }
+      .nome { fill: #9CA3AF; font-size: 15px; letter-spacing: .08em; }
+      .caixa { fill: #111827; stroke: #93C5FD; stroke-width: 2; }
+      .txt { fill: #F3F4F6; font-size: 15px; text-anchor: middle; }
+      .linha { fill: none; stroke: #93C5FD; stroke-width: 2; marker-end: url(#seta); }
+    </style>
+  </defs>
+  <rect width="1600" height="560" fill="#111827"/>
+
+  <text x="80" y="150" fill="#93C5FD" font-size="18" letter-spacing=".18em">SKILL PARA CLAUDE E CHATGPT</text>
+  <text x="80" y="230" fill="#F9FAFB" font-size="64" font-weight="700">Desenvolvedor</text>
+  <text x="80" y="305" fill="#F9FAFB" font-size="64" font-weight="700">de Processos</text>
+  <text x="80" y="370" fill="#D1D5DB" font-size="24">Um consultor de processos que entrevista,</text>
+  <text x="80" y="404" fill="#D1D5DB" font-size="24">documenta e salva tudo no Google Drive.</text>
+  <text x="80" y="470" fill="#9CA3AF" font-size="18">Google Docs · Google Sheets · Excalidraw · PDF · SLA</text>
+
+  <g transform="translate(820 90)">
+    <rect class="raia" x="0" y="0" width="720" height="120" rx="6"/>
+    <rect class="raia" x="0" y="130" width="720" height="120" rx="6"/>
+    <rect class="raia" x="0" y="260" width="720" height="120" rx="6"/>
+    <text class="nome" x="20" y="28">SOCIAL MEDIA</text>
+    <text class="nome" x="20" y="158">DESIGNER</text>
+    <text class="nome" x="20" y="288">FUNDADORA</text>
+
+    <ellipse cx="80" cy="70" rx="50" ry="26" fill="#2563EB"/>
+    <text class="txt" x="80" y="75">Pauta</text>
+    <rect class="caixa" x="160" y="44" width="120" height="52" rx="8"/>
+    <text class="txt" x="220" y="75">Briefing</text>
+    <rect class="caixa" x="310" y="174" width="120" height="52" rx="8"/>
+    <text class="txt" x="370" y="205">Arte</text>
+    <path d="M520 278 572 320 520 362 468 320z" fill="#111827" stroke="#F59E0B" stroke-width="2"/>
+    <text class="txt" x="520" y="325">Aprova?</text>
+    <ellipse cx="650" cy="70" rx="50" ry="26" fill="#2563EB"/>
+    <text class="txt" x="650" y="75">Publica</text>
+
+    <path class="linha" d="M130 70H158"/>
+    <path class="linha" d="M280 70H295V200H308"/>
+    <path class="linha" d="M430 200H450V320H466"/>
+    <path class="linha" d="M572 320H588V70H598"/>
+    <path d="M520 362V372H370V230" fill="none" stroke="#F59E0B" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#seta)"/>
+    <text x="594" y="310" fill="#93C5FD" font-size="14">Sim</text>
+    <text x="378" y="356" fill="#F59E0B" font-size="14">Não</text>
+  </g>
+</svg>
