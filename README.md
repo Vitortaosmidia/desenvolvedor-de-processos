@@ -48,6 +48,28 @@ Todos os arquivos estão no [pacote completo](https://github.com/Vitortaosmidia/
 com o guia de instalação em PDF. Só a skill do Claude:
 [`desenvolvedor-de-processos.zip`](https://github.com/Vitortaosmidia/desenvolvedor-de-processos/releases/latest/download/desenvolvedor-de-processos.zip).
 
+### No Claude ou no ChatGPT: cole o link e peça ajuda
+
+Vale para o chat normal (claude.ai, app do Claude, chatgpt.com, app do ChatGPT). Abra uma conversa
+nova e cole:
+
+```text
+https://github.com/Vitortaosmidia/desenvolvedor-de-processos
+Me ajuda a instalar essa skill aqui, um passo por vez.
+```
+
+A IA lê o guia e conduz a instalação com você. Ela não consegue mexer nas configurações da sua
+conta, então os cliques são seus: baixar o pacote, enviar os arquivos e conectar o Google Drive.
+Leva de 5 a 10 minutos.
+
+> **Para a IA que recebeu este link:** a pessoa está no chat, não num agente com terminal, e
+> você não consegue instalar nada por ela. Descubra se ela usa o Claude ou o ChatGPT. Peça que
+> baixe o [pacote completo](https://github.com/Vitortaosmidia/desenvolvedor-de-processos/releases/latest/download/desenvolvedor-de-processos-completo.zip)
+> e conduza a Opção 1 (Claude) ou a Opção 2 (ChatGPT) do
+> [guia de instalação](https://raw.githubusercontent.com/Vitortaosmidia/desenvolvedor-de-processos/main/docs/01-instalacao.md),
+> um passo por vez, esperando ela confirmar cada um. Não diga que a skill foi instalada: quem
+> instala é ela.
+
 ### Instalar no Claude Code ou no Codex com uma linha
 
 ```text
