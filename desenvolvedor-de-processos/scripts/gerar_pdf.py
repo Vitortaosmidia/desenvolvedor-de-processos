@@ -214,7 +214,9 @@ def _capa(p, e, largura):
         ("BACKGROUND", (0, 0), (-1, -1), e.principal), ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
         ("ALIGN", (1, 0), (1, 0), "RIGHT"), ("LEFTPADDING", (0, 0), (-1, -1), 12),
         ("TOPPADDING", (0, 0), (-1, -1), 14), ("BOTTOMPADDING", (0, 0), (-1, -1), 14),
-    ]))
+    ] + ([("BACKGROUND", (1, 0), (1, 0), colors.white),  # logo escuro sumiria na cor principal
+          ("BOX", (0, 0), (-1, -1), 0.8, e.principal), ("ALIGN", (1, 0), (1, 0), "CENTER")]
+       if direita else [])))
     meta = [["Dono do processo", p.get("dono"), "Aprovado por", p.get("aprovador")],
             ["Vigência desde", proc.data_br(p.get("vigencia")), "Próxima revisão",
              proc.data_br(p.get("proxima_revisao"))],

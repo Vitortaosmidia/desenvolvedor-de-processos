@@ -90,8 +90,8 @@ def gerar_docx(p, destino):
 
     faixa = doc.add_table(rows=1, cols=2)
     esq, dir_ = faixa.rows[0].cells
-    for c in (esq, dir_):
-        _sombra(c, m["cor_principal"])
+    for c in (esq,) if m.get("logo") else (esq, dir_):
+        _sombra(c, m["cor_principal"])  # logo fica no branco: logo escuro sumiria na cor principal
     sobre = proc.texto_sobre(m["cor_principal"])
     _texto_rico(esq.paragraphs[0], p["nome"], sobre, 18, True)
     _texto_rico(esq.add_paragraph(), f"{p['codigo']} · {p.get('area', '')} · v{p['versao']}", sobre, 10)
@@ -141,7 +141,7 @@ def _celula(ws, linha, coluna, valor):
     return cel
 
 
-def _aba(wb, nome, cab, linhas, larguras, m, titulo=None):
+def _aba(wb, nome, cab, linhas, larguras, m, titulo=None, logo=""):
     from openpyxl.styles import Alignment, Font, PatternFill
     ws = wb.create_sheet(nome)
     fonte = m.get("fonte_google") or "Arial"
@@ -167,7 +167,26 @@ def _aba(wb, nome, cab, linhas, larguras, m, titulo=None):
     for i, w in enumerate(larguras, 1):
         ws.column_dimensions[chr(64 + i)].width = w
     ws.freeze_panes = ws.cell(linha0 + 1, 1)
+    if titulo and logo:
+        from openpyxl.drawing.image import Image
+        img = Image(logo)
+        escala = min(40 / img.height, 160 / img.width)
+        img.width, img.height = img.width * escala, img.height * escala
+        ws.row_dimensions[1].height = 34
+        ws.add_image(img, f"{chr(64 + len(cab))}1")
     return ws, linha0
+
+
+def _logo_xlsx(m):
+    """O logo na planilha precisa do Pillow; sem ele, a planilha sai sem logo e avisa uma vez."""
+    if not m.get("logo"):
+        return ""
+    try:
+        import PIL  # noqa: F401
+    except ImportError:
+        print("AVISO: a planilha saiu sem logo (falta a biblioteca Pillow: pip install pillow)")
+        return ""
+    return m["logo"]
 
 
 def _sim_nao(ws, intervalo):
@@ -183,23 +202,28 @@ def gerar_xlsx(p, destino):
     wb = Workbook()
     wb.remove(wb.active)
     titulo = f"{p['codigo']} · {p['nome']} · v{p['versao']}"
+    lg = _logo_xlsx(m)
+
+    def aba(*args):
+        return _aba(*args, logo=lg)
+
     passos = [x for x in p["passos"] if x["tipo"] in ("tarefa", "decisao")]
-    _aba(wb, "Passo a passo", ["Nº", "Passo", "Responsável", "Ferramenta / onde", "Prazo",
+    aba(wb, "Passo a passo", ["Nº", "Passo", "Responsável", "Ferramenta / onde", "Prazo",
                                "Resultado", "Como fazer"],
          [[x["id"], x["acao"] + (f" (Sim → {x['sim']} · Não → {x['nao']})" if x["tipo"] == "decisao"
                                  else ""), x.get("responsavel"), x.get("ferramenta"), x.get("prazo"),
            x.get("resultado"), x.get("como")] for x in passos],
          [6, 40, 18, 24, 16, 34, 44], m, titulo)
-    ws, l0 = _aba(wb, "Checklist", ["Etapa", "Item de conferência", "Conferido?", "Observação"],
+    ws, l0 = aba(wb, "Checklist", ["Etapa", "Item de conferência", "Conferido?", "Observação"],
                   [[x.get("etapa"), x.get("item"), "", ""] for x in p["checklist"]],
                   [18, 56, 14, 40], m, titulo)
     _sim_nao(ws, f"C{l0 + 1}:C{l0 + max(len(p['checklist']), 1)}")
-    ws, l0 = _aba(wb, "RACI", ["Passo", "R · Executa", "A · Aprova", "C · Consultado", "I · Informado"],
+    ws, l0 = aba(wb, "RACI", ["Passo", "R · Executa", "A · Aprova", "C · Consultado", "I · Informado"],
                   [[r["passo"], r["R"], r["A"], r["C"], r["I"]] for r in proc.raci(p)],
                   [46, 18, 18, 22, 22], m, titulo)
     ws.cell(l0 + len(proc.raci(p)) + 2, 1,
             "R executa · A responde pelo resultado (um só) · C opina antes · I é avisado depois.")
-    ws, l0 = _aba(wb, "SLA e indicadores", ["Trecho", "Prazo", "A partir de", "Até", "Se estourar, avisar"],
+    ws, l0 = aba(wb, "SLA e indicadores", ["Trecho", "Prazo", "A partir de", "Até", "Se estourar, avisar"],
                   [[x.get(k) for k in ("trecho", "prazo", "de", "ate", "escalonamento")] for x in p["sla"]],
                   [30, 26, 26, 26, 30], m, f"SLA — {p.get('sla_base', '')}")
     base = l0 + len(p["sla"]) + 3
@@ -211,11 +235,11 @@ def gerar_xlsx(p, destino):
     for n, x in enumerate(p["indicadores"], 1):
         for i, k in enumerate(("nome", "calculo", "meta", "frequencia", "responsavel"), 1):
             _celula(ws, base + n, i, x.get(k))
-    ws, l0 = _aba(wb, "Registro de execuções", ["Data de início", "Data de entrega", "Responsável",
+    ws, l0 = aba(wb, "Registro de execuções", ["Data de início", "Data de entrega", "Responsável",
                                                 "No prazo?", "Checklist completo?", "Observações"],
                   [], [16, 16, 20, 12, 18, 50], m, f"Registro de execuções — {p['codigo']}")
     _sim_nao(ws, f"D{l0 + 1}:E{l0 + 500}")
-    _aba(wb, "Histórico e pendências", ["Versão", "Data", "Autor", "O que mudou"],
+    aba(wb, "Histórico e pendências", ["Versão", "Data", "Autor", "O que mudou"],
          [[x.get("versao"), proc.data_br(x.get("data")), x.get("autor"), x.get("mudanca")]
           for x in p["historico"]] + [[], ["Pendências", "Quem responde", "Prazo"]] +
          [[x.get("item"), x.get("quem"), x.get("prazo")] for x in p["pendencias"]],

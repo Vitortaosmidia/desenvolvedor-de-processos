@@ -32,7 +32,10 @@ nos processos (exemplo: "cliente responde em até 1h").
    PNG). Se ela enviar pela conversa, salve uma cópia em `Processos/00 - Identidade visual/` e anote
    o link. Se ela disser que tem o logo mas não enviar, peça o arquivo uma vez, na mesma mensagem
    do resumo do bloco. Se não vier, siga e marque `[A DEFINIR]`: os arquivos saem sem logo até ela
-   enviar.
+   enviar. Explique o porquê em uma linha: "o logo vai no topo de todos os documentos".
+   - **WebP, GIF ou HEIC:** converta para PNG com Pillow (`Image.open(x).save("logo.png")`).
+   - **Sem Drive:** peça que ela suba o logo nos **arquivos do Projeto** (Claude ou ChatGPT), para
+     ele estar disponível em toda conversa nova, e anote no perfil `Logo: arquivo do Projeto`.
 2. **Cores**: peça os códigos HEX (exemplo: #1A73E8). Se ela não souber:
    - com execução de código e o logo em mãos, extraia as 2 ou 3 cores dominantes do logo
      (ignorando branco, preto e transparência) e mostre para ela confirmar;

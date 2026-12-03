@@ -73,7 +73,8 @@ e produza o conteúdo direto nas ferramentas do Google.
    da pasta do processo, seguindo `modelo-pop.md`: título, tabela de cabeçalho, seções numeradas,
    tabelas, e `[A DEFINIR]` destacado. Aplique a cor principal nos títulos e no cabeçalho das tabelas
    e a fonte do perfil, se a ferramenta permitir. Se ela só aceitar texto ou markdown, mantenha a
-   estrutura e avise que as cores podem ser aplicadas depois.
+   estrutura e avise que as cores podem ser aplicadas depois. **Se houver logo e a ferramenta não
+   conseguir inserir imagem, use a reserva abaixo**: o `.docx` sai com o logo garantido.
 2. **Reserva:** `python scripts/gerar_office.py docx processo.json saida/` e envie o `.docx` para o
    Drive **com conversão para Google Docs** (opção de converter do upload, ou `mimeType` de destino
    Google Docs). O arquivo já sai com cores, logo e tabelas.
@@ -83,7 +84,8 @@ e produza o conteúdo direto nas ferramentas do Google.
 ### Google Sheets (planilha do processo)
 Abas: Passo a passo · Checklist (com lista Sim/Não) · RACI · SLA e indicadores · Registro de
 execuções (uma linha por vez que o processo roda) · Histórico e pendências.
-1. **Rota principal:** ferramenta nativa de Sheets, criando as mesmas abas e colunas.
+1. **Rota principal:** ferramenta nativa de Sheets, criando as mesmas abas e colunas. Se houver
+   logo e a ferramenta não inserir imagem, use a reserva: o `.xlsx` traz o logo no topo de cada aba.
 2. **Reserva:** `python scripts/gerar_office.py xlsx processo.json saida/` e envie com conversão para
    Google Sheets.
 3. **Última reserva:** `.xlsx` para baixar, com a mesma instrução de "Abrir com → Google Planilhas".

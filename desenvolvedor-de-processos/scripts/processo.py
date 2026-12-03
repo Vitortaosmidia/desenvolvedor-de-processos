@@ -86,13 +86,17 @@ def carregar(caminho):
     if logo:
         caminho_logo = Path(logo) if Path(logo).is_absolute() else Path(caminho).parent / logo
         if not caminho_logo.suffix.lower() in LOGO_OK:
-            p["_avisos_carga"].append(f"logo '{logo}' ignorado: use PNG ou JPG (SVG/PDF não funcionam)")
+            p["_avisos_carga"].append(f"logo '{logo}' ignorado: use PNG ou JPG (SVG/PDF não funcionam). "
+                                      "WebP, GIF ou HEIC: converta com Pillow; SVG ou PDF: peça um PNG")
             m["logo"] = ""
         elif not caminho_logo.exists():
             p["_avisos_carga"].append(f"logo '{logo}' não encontrado: os arquivos sairão SEM logo")
             m["logo"] = ""
         else:
             m["logo"] = str(caminho_logo.resolve())
+    else:
+        p["_avisos_carga"].append("sem logo: peça à pessoa o logo em PNG ou JPG antes de gerar; "
+                                  "sem ele os arquivos saem sem a marca")
     return p
 
 

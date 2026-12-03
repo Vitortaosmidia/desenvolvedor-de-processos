@@ -156,6 +156,18 @@ def testar_arquivos():
             x = gerar_office.gerar_xlsx(p, tmp / "x.xlsx")
             abas = load_workbook(x).sheetnames
             assert abas[0] == "Passo a passo" and "Registro de execuções" in abas
+            try:
+                from PIL import Image as Pil
+                Pil.new("RGBA", (300, 100), (59, 42, 99, 255)).save(tmp / "logo.png")
+                q = copy.deepcopy(p)
+                q["marca"]["logo"] = str(tmp / "logo.png")
+                assert len(Document(gerar_office.gerar_docx(q, tmp / "l.docx")).inline_shapes) == 1
+                assert load_workbook(gerar_office.gerar_xlsx(q, tmp / "l.xlsx"))["Passo a passo"]._images
+                if "gerar_pdf" in sys.modules:
+                    sys.modules["gerar_pdf"].gerar(q, tmp / "l.pdf")
+                print("ok  logo no docx, xlsx e pdf")
+            except ImportError:
+                print("--  logo pulado (falta Pillow)")
             i = gerar_office.gerar_indice(p, tmp / "i.xlsx")
             assert load_workbook(i)["Índice"]["A4"].value == "PRC-MKT-001"
             q = copy.deepcopy(p)

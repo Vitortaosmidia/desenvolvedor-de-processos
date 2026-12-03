@@ -58,8 +58,10 @@ Procure no Drive o documento `Processos/00 - Perfil da empresa` (ou um arquivo
 `perfil-da-empresa.md` anexado ao projeto ou à conversa).
 
 - **Encontrou:** leia, confirme em uma linha ("Estou usando o perfil da [Empresa], atualizado em
-  [data]") e siga. Se faltar algo essencial para este processo (por exemplo, o aprovador padrão ou
-  o logo), pergunte só isso, na hora em que for preciso.
+  [data]") e siga. Se faltar algo essencial para este processo (por exemplo, o aprovador padrão),
+  pergunte só isso, na hora em que for preciso. **Se o perfil não tem logo**, peça uma vez, antes de
+  gerar os arquivos: "Me manda o logo da empresa em PNG (ou JPG) que eu coloco em todos os
+  documentos." Se ela não tiver agora, siga sem e lembre no fim da entrega.
 - **Não encontrou:** este é o primeiro uso. Faça a configuração inicial seguindo
   `references/configuracao-inicial.md`. Ela leva 3 blocos curtos e pode ser pausada. Se a pessoa
   quiser pular, use o padrão neutro e siga, marcando o que falta como `[A DEFINIR]`. Se ela já disse
@@ -123,6 +125,9 @@ Ela pode escolher mais de um formato. Sem Drive conectado, avise que Docs e Shee
    `scripts/`: `gerar_excalidraw.py`, `gerar_pdf.py` e `gerar_office.py`. Valide o JSON antes com
    `python scripts/processo.py validar processo.json`. Leia os avisos: um "AVISO" sobre logo, lacuna
    ou desvio sem próximo pede ação ou, no mínimo, uma linha de explicação para ela.
+   **Logo:** antes de gerar, deixe o arquivo do logo na pasta do `processo.json` e preencha
+   `marca.logo`. Pegue de `Processos/00 - Identidade visual/` no Drive, dos arquivos do Projeto ou
+   do anexo da conversa. PDF, documento e planilha saem com o logo; o fluxograma não.
 3. Salve na pasta certa do Drive com o nome padrão: `PRC-<SIGLA>-<NNN> - <Nome> - v<X.Y>` (a sigla da
    área vem do perfil, por exemplo MKT).
 4. Acrescente ou atualize a linha do processo em `Processos/00 - Índice de processos`.
